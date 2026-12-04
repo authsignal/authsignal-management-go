@@ -64,6 +64,7 @@ func TestAuthenticatorConfigurationOperations(t *testing.T) {
 					SmsProvider:                      SmsOtpProviderTwilio,
 					SmsCountryCodes:                  SetList([]string{"AU", "NZ"}),
 					DefaultCountryCode:               ptr("NZ"),
+					MaxUsersPerPhoneNumber:           ptr(int64(3)),
 					SubmissionRateLimitConfiguration: &RateLimitConfiguration{RateLimit: 3, WindowInMinutes: 2.5},
 					TwilioCredentials: &TwilioCredentialsCreate{
 						AuthToken:           "token",
@@ -75,7 +76,7 @@ func TestAuthenticatorConfigurationOperations(t *testing.T) {
 			responseBody:   `{"authenticatorId":"auth-1","isActive":true,"verificationMethod":"SMS","smsProvider":"TWILIO","twilioCredentials":{"messagingServiceSid":"MG1","accountSid":"AC1"}}`,
 			expectedMethod: http.MethodPost,
 			expectedPath:   "/v1/management/authenticator-configurations/sms",
-			expectedBody:   `{"smsProvider":"TWILIO","smsCountryCodes":["AU","NZ"],"defaultCountryCode":"NZ","submissionRateLimitConfiguration":{"rateLimit":3,"windowInMinutes":2.5},"twilioCredentials":{"authToken":"token","messagingServiceSid":"MG1","accountSid":"AC1"}}`,
+			expectedBody:   `{"smsProvider":"TWILIO","smsCountryCodes":["AU","NZ"],"defaultCountryCode":"NZ","maxUsersPerPhoneNumber":3,"submissionRateLimitConfiguration":{"rateLimit":3,"windowInMinutes":2.5},"twilioCredentials":{"authToken":"token","messagingServiceSid":"MG1","accountSid":"AC1"}}`,
 			expectedResponse: &SmsAuthenticatorConfiguration{
 				AuthenticatorId:    "auth-1",
 				IsActive:           true,
@@ -89,14 +90,15 @@ func TestAuthenticatorConfigurationOperations(t *testing.T) {
 			call: func(client Client) (any, int, error) {
 				return client.GetSmsAuthenticatorConfiguration()
 			},
-			responseBody:   `{"authenticatorId":"auth-1","isActive":false,"verificationMethod":"SMS","smsProvider":"BIRD","prefixRateLimitConfigurations":[{"enabled":true,"blockSize":"country","rateLimit":5,"windowInMinutes":0.5}],"birdSmsCredentials":{"workspaceId":"workspace-1"}}`,
+			responseBody:   `{"authenticatorId":"auth-1","isActive":false,"verificationMethod":"SMS","smsProvider":"BIRD","maxUsersPerPhoneNumber":3,"prefixRateLimitConfigurations":[{"enabled":true,"blockSize":"country","rateLimit":5,"windowInMinutes":0.5}],"birdSmsCredentials":{"workspaceId":"workspace-1"}}`,
 			expectedMethod: http.MethodGet,
 			expectedPath:   "/v1/management/authenticator-configurations/sms",
 			expectedResponse: &SmsAuthenticatorConfiguration{
-				AuthenticatorId:    "auth-1",
-				IsActive:           false,
-				VerificationMethod: "SMS",
-				SmsProvider:        ptr(SmsOtpProviderBird),
+				AuthenticatorId:        "auth-1",
+				IsActive:               false,
+				VerificationMethod:     "SMS",
+				SmsProvider:            ptr(SmsOtpProviderBird),
+				MaxUsersPerPhoneNumber: ptr(int64(3)),
 				PrefixRateLimitConfigurations: &[]PrefixRateLimitConfiguration{{
 					Enabled:         ptr(true),
 					BlockSize:       &BlockSize{Country: true},
@@ -112,6 +114,7 @@ func TestAuthenticatorConfigurationOperations(t *testing.T) {
 				return client.UpdateSmsAuthenticatorConfiguration(UpdateSmsAuthenticatorConfigurationBody{
 					IsActive:                         SetValue(false),
 					DefaultCountryCode:               SetNull(""),
+					MaxUsersPerPhoneNumber:           SetNull(int64(0)),
 					SubmissionRateLimitConfiguration: SetNull(RateLimitConfiguration{}),
 					TwilioCredentials:                SetValue(TwilioCredentialsUpdate{AuthToken: ptr("rotated")}),
 					BirdSmsCredentials:               SetNull(BirdSmsCredentialsUpdate{}),
@@ -120,7 +123,7 @@ func TestAuthenticatorConfigurationOperations(t *testing.T) {
 			responseBody:   `{"authenticatorId":"auth-1","isActive":false,"verificationMethod":"SMS","smsProvider":"TWILIO"}`,
 			expectedMethod: http.MethodPatch,
 			expectedPath:   "/v1/management/authenticator-configurations/sms",
-			expectedBody:   `{"isActive":false,"defaultCountryCode":null,"submissionRateLimitConfiguration":null,"twilioCredentials":{"authToken":"rotated"},"birdSmsCredentials":null}`,
+			expectedBody:   `{"isActive":false,"defaultCountryCode":null,"maxUsersPerPhoneNumber":null,"submissionRateLimitConfiguration":null,"twilioCredentials":{"authToken":"rotated"},"birdSmsCredentials":null}`,
 			expectedResponse: &SmsAuthenticatorConfiguration{
 				AuthenticatorId:    "auth-1",
 				IsActive:           false,
