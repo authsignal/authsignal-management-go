@@ -94,6 +94,7 @@ type CreateSmsAuthenticatorConfigurationBody struct {
 	WebhookUrl                       *string                                      `json:"webhookUrl,omitempty"`
 	SmsCountryCodes                  *ListJsonInput[string]                       `json:"smsCountryCodes,omitempty"`
 	DefaultCountryCode               *string                                      `json:"defaultCountryCode,omitempty"`
+	MaxUsersPerPhoneNumber           *int64                                       `json:"maxUsersPerPhoneNumber,omitempty"`
 	SubmissionRateLimitConfiguration *RateLimitConfiguration                      `json:"submissionRateLimitConfiguration,omitempty"`
 	SendingRateLimitConfigurations   *ListJsonInput[RateLimitConfiguration]       `json:"sendingRateLimitConfigurations,omitempty"`
 	PrefixRateLimitConfigurations    *ListJsonInput[PrefixRateLimitConfiguration] `json:"prefixRateLimitConfigurations,omitempty"`
@@ -111,6 +112,7 @@ type UpdateSmsAuthenticatorConfigurationBody struct {
 	WebhookUrl                       NullableJsonInput[string]                        `json:"webhookUrl,omitempty"`
 	SmsCountryCodes                  *ListJsonInput[string]                           `json:"smsCountryCodes,omitempty"`
 	DefaultCountryCode               NullableJsonInput[string]                        `json:"defaultCountryCode,omitempty"`
+	MaxUsersPerPhoneNumber           NullableJsonInput[int64]                         `json:"maxUsersPerPhoneNumber,omitempty"`
 	SubmissionRateLimitConfiguration NullableJsonInput[RateLimitConfiguration]        `json:"submissionRateLimitConfiguration,omitempty"`
 	SendingRateLimitConfigurations   NullableJsonInput[[]RateLimitConfiguration]      `json:"sendingRateLimitConfigurations,omitempty"`
 	PrefixRateLimitConfigurations    *ListJsonInput[PrefixRateLimitConfiguration]     `json:"prefixRateLimitConfigurations,omitempty"`
@@ -130,6 +132,7 @@ type SmsAuthenticatorConfiguration struct {
 	WebhookUrl                       *string                          `json:"webhookUrl,omitempty"`
 	SmsCountryCodes                  *[]string                        `json:"smsCountryCodes,omitempty"`
 	DefaultCountryCode               *string                          `json:"defaultCountryCode,omitempty"`
+	MaxUsersPerPhoneNumber           *int64                           `json:"maxUsersPerPhoneNumber,omitempty"`
 	SubmissionRateLimitConfiguration *RateLimitConfiguration          `json:"submissionRateLimitConfiguration,omitempty"`
 	SendingRateLimitConfigurations   *[]RateLimitConfiguration        `json:"sendingRateLimitConfigurations,omitempty"`
 	PrefixRateLimitConfigurations    *[]PrefixRateLimitConfiguration  `json:"prefixRateLimitConfigurations,omitempty"`
